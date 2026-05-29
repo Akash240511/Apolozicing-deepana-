@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sorry Vaathu 🖤</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --heart: #1a1a1a;
+    --gold: #c9a96e;
+    --soft: #f0e6d3;
+    --muted: #888;
+    --white: #f5f5f0;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating hearts background */
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute;
+    bottom: -60px;
+    font-size: 20px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    80% { opacity: 0.3; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+
+  /* Main layout */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  /* Hero section */
+  .hero {
+    text-align: center;
+    padding: 50px 0 30px;
+  }
+
+  .hero-duck {
+    font-size: 72px;
+    animation: duckBounce 2s ease-in-out infinite;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  @keyframes duckBounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+
+  .hero-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .hero-name {
+    color: var(--gold);
+  }
+
+  .hero-nick {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  /* Big heart button */
+  .heart-btn-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 30px;
+  }
+
+  .heart-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 70px;
+    transition: transform 0.15s;
+    filter: drop-shadow(0 0 12px rgba(200,100,100,0.3));
+    animation: heartPulse 1.8s ease-in-out infinite;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .heart-btn:active { transform: scale(0.85); }
+
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .tap-hint {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  /* Section headings */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* Sorry message card */
+  .sorry-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sorry-card::before {
+    content: '🖤';
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    font-size: 80px;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .sorry-card p {
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ccc;
+  }
+
+  .sorry-card .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: var(--gold);
+    margin-top: 16px;
+    text-align: right;
+  }
+
+  /* Favorite food section */
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .food-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .food-card:active { transform: scale(0.95); border-color: var(--gold); }
+
+  .food-emoji {
+    font-size: 38px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .food-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .food-love {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* Dolls section */
+  .dolls-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .dolls-row::-webkit-scrollbar { display: none; }
+
+  .doll-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+    min-width: 90px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .doll-card:active { transform: scale(0.9); }
+
+  .doll-emoji {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .doll-name {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* Promise card */
+  .promise-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #1f1612 100%);
+    border: 1px solid #3a2a1a;
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+  }
+
+  .promise-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .promise-item:last-child { margin-bottom: 0; }
+
+  .promise-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .promise-text {
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.5;
+  }
+
+  /* Forgive button */
+  .forgive-section {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .forgive-btn {
+    background: var(--gold);
+    color: #0a0a0a;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 48px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    letter-spacing: 0.5px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .forgive-btn:active { transform: scale(0.95); opacity: 0.9; }
+
+  .forgive-response {
+    display: none;
+    margin-top: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    animation: popIn 0.4s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Confetti burst */
+  .confetti-burst {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    font-size: 22px;
+    animation: confettiFall 1.5s ease-in forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Counter */
+  .heart-count {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  .heart-count span {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 6px 0 18px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Confetti -->
+<div class="confetti-burst" id="confetti"></div>
+
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="hero-duck">🦆</span>
+    <div class="hero-title">Hey <span class="hero-name">Deepana</span> 🖤</div>
+    <div class="hero-nick">Vaathu 🐥</div>
+  </div>
+
+  <!-- Tap heart -->
+  <div class="heart-btn-wrap">
+    <button class="heart-btn" id="heartBtn" onclick="tapHeart()" aria-label="Tap to send love">🖤</button>
+  </div>
+  <div class="tap-hint">tap the heart 🖤</div>
+
+  <div class="heart-count">You've received <span id="loveCount">0</span> hearts of sorry 💌</div>
+
+  <!-- Sorry message -->
+  <span class="section-label">from the heart</span>
+  <div class="sorry-card">
+    <p>
+      Dear Vaathu 🦆,<br><br>
+      I'm truly sorry. I know I hurt you and that was never what I wanted.
+      You mean so much to me and I hate knowing that I made you feel bad.
+      No excuses — just a big sorry from the bottom of my heart. 🖤
+      <br><br>
+      You're the best Deepana in the whole world, and I promise to do better.
+    </p>
+    <div class="signature">— Akash 🖤</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Favorite foods -->
+  <span class="section-label">your favourites 😋</span>
+  <div class="food-grid">
+    <div class="food-card">
+      <span class="food-emoji">🍖</span>
+      <div class="food-name">Mutton Biriyani</div>
+      <div class="food-love">your all-time fav 💛</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🍦</span>
+      <div class="food-name">Choc Ice Cream</div>
+      <div class="food-love">mood booster 🍫</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🧁</span>
+      <div class="food-name">Cupcakes</div>
+      <div class="food-love">sweet like you 🎀</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🍰</span>
+      <div class="food-name">Chocolate Cake</div>
+      <div class="food-love">treat for vaathu 🦆</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🫕</span>
+      <div class="food-name">Halwa</div>
+      <div class="food-love">warm & sweet 🤎</div>
+    </div>
+    <div class="food-card">
+      <span class="food-emoji">🧋</span>
+      <div class="food-name">Bubble Tea</div>
+      <div class="food-love">boba for babe 🫧</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Dolls -->
+  <span class="section-label">your doll friends 🪆</span>
+  <div class="dolls-row">
+    <div class="doll-card">
+      <span class="doll-emoji">🧸</span>
+      <div class="doll-name">Teddy Bear</div>
+    </div>
+    <div class="doll-card">
+      <span class="doll-emoji">🪆</span>
+      <div class="doll-name">Matryoshka</div>
+    </div>
+    <div class="doll-card">
+      <span class="doll-emoji">🐻</span>
+      <div class="doll-name">Brown Bear</div>
+    </div>
+    <div class="doll-card">
+      <span class="doll-emoji">🐰</span>
+      <div class="doll-name">Bunny Doll</div>
+    </div>
+    <div class="doll-card">
+      <span class="doll-emoji">👧🏻</span>
+      <div class="doll-name">Cute Doll</div>
+    </div>
+    <div class="doll-card">
+      <span class="doll-emoji">🦆</span>
+      <div class="doll-name">Duck (you!)</div>
+    </div>
+  </div>
+
+  <!-- Forgive button -->
+  <div class="forgive-section">
+    <button class="forgive-btn" onclick="forgiveMe()" id="forgiveBtn">Forgive me? 🖤</button>
+    <div class="forgive-response" id="forgiveRes">
+      Yay! 🎉 Vaathu forgave me! 🦆🖤
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let heartCount = 0;
+
+  // Generate floating hearts
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['🖤','🤍','🖤','🖤','🤎','🖤'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (8 + Math.random() * 10) + 's';
+    h.style.animationDelay = (Math.random() * 12) + 's';
+    h.style.fontSize = (14 + Math.random() * 14) + 'px';
+    bg.appendChild(h);
+  }
+
+  function tapHeart() {
+    heartCount++;
+    document.getElementById('loveCount').textContent = heartCount;
+    const btn = document.getElementById('heartBtn');
+
+    // Toggle heart
+    btn.textContent = heartCount % 2 === 0 ? '🖤' : '❤️';
+
+    // Burst effect
+    btn.style.transform = 'scale(1.3)';
+    setTimeout(() => btn.style.transform = '', 200);
+
+    // Spawn mini hearts
+    for (let i = 0; i < 5; i++) {
+      const mini = document.createElement('div');
+      mini.textContent = Math.random() > 0.5 ? '🖤' : '❤️';
+      mini.style.cssText = `position:fixed;font-size:${14+Math.random()*10}px;left:${40+Math.random()*20}%;top:50%;z-index:99;pointer-events:none;transition:all 0.8s ease;opacity:1;`;
+      document.body.appendChild(mini);
+      setTimeout(() => {
+        mini.style.transform = `translate(${(Math.random()-0.5)*120}px, ${-80-Math.random()*80}px) scale(0)`;
+        mini.style.opacity = '0';
+      }, 30);
+      setTimeout(() => mini.remove(), 900);
+    }
+  }
+
+  function forgiveMe() {
+    const btn = document.getElementById('forgiveBtn');
+    const res = document.getElementById('forgiveRes');
+    btn.textContent = '🦆 Thank you Vaathu! 🦆';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    res.style.display = 'block';
+
+    // Confetti
+    const conf = document.getElementById('confetti');
+    conf.style.display = 'block';
+    const items = ['🖤','❤️','🦆','🍖','🍦','✨','🎉','🧸'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.textContent = items[Math.floor(Math.random() * items.length)];
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDelay = (Math.random() * 0.8) + 's';
+      p.style.animationDuration = (1 + Math.random() * 1) + 's';
+      conf.appendChild(p);
+    }
+    setTimeout(() => { conf.style.display = 'none'; conf.innerHTML = ''; }, 3000);
+  }
+</script>
+</body>
+</html>
